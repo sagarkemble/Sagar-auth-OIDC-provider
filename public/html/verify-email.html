@@ -3,281 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>Email Verification — Sagar Auth</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Verify email — SagarAuth</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
-      href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
-    <style>
-      :root {
-        --bg: #09090b;
-        --surface: #18181b;
-        --border: #3f3f46;
-        --text: #fafafa;
-        --text-2: #a1a1aa;
-        --text-3: #71717a;
-        --accent: #7c3aed;
-        --accent-glow: rgba(124, 58, 237, 0.35);
-        --danger: #f87171;
-        --danger-soft: rgba(248, 113, 113, 0.12);
-        --success: #34d399;
-        --success-soft: rgba(52, 211, 153, 0.12);
-        --fd: "Syne", sans-serif;
-        --fb: "DM Sans", sans-serif;
-        --r: 10px;
-        --r-lg: 14px;
-        --r-xl: 18px;
-      }
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-
-      body {
-        font-family: var(--fb);
-        background: var(--bg);
-        color: var(--text);
-        min-height: 100vh;
-        display: grid;
-        place-items: center;
-        padding: 24px;
-        line-height: 1.5;
-      }
-      body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: 0;
-        background:
-          radial-gradient(
-            ellipse 80% 60% at 20% 10%,
-            rgba(124, 58, 237, 0.12) 0%,
-            transparent 60%
-          ),
-          radial-gradient(
-            ellipse 60% 50% at 80% 90%,
-            rgba(109, 40, 217, 0.08) 0%,
-            transparent 55%
-          );
-        pointer-events: none;
-      }
-
-      .card {
-        position: relative;
-        z-index: 1;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--r-xl);
-        padding: 48px 44px;
-        text-align: center;
-        max-width: 420px;
-        width: 100%;
-        box-shadow:
-          0 32px 80px rgba(0, 0, 0, 0.6),
-          0 0 0 1px rgba(255, 255, 255, 0.04);
-      }
-
-      /* logo */
-      .logo {
-        font-family: var(--fd);
-        font-weight: 800;
-        font-size: 18px;
-        letter-spacing: -0.5px;
-        color: #fff;
-        margin-bottom: 36px;
-        display: block;
-      }
-      .logo .acc {
-        color: var(--accent);
-      }
-
-      /* icon */
-      .icon-wrap {
-        width: 64px;
-        height: 64px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        margin: 0 auto 24px;
-        font-size: 26px;
-      }
-      .icon-wrap.loading {
-        background: rgba(255, 255, 255, 0.05);
-        border: 1.5px solid rgba(255, 255, 255, 0.1);
-      }
-      .icon-wrap.success {
-        background: var(--success-soft);
-        border: 1.5px solid rgba(52, 211, 153, 0.35);
-        color: var(--success);
-      }
-      .icon-wrap.error {
-        background: var(--danger-soft);
-        border: 1.5px solid rgba(248, 113, 113, 0.3);
-        color: var(--danger);
-      }
-
-      /* spinner */
-      .spinner {
-        width: 26px;
-        height: 26px;
-        border: 2px solid rgba(255, 255, 255, 0.12);
-        border-top-color: rgba(255, 255, 255, 0.5);
-        border-radius: 50%;
-        animation: spin 0.8s linear infinite;
-      }
-      @keyframes spin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      h1 {
-        font-family: var(--fd);
-        font-size: 22px;
-        font-weight: 700;
-        color: var(--text);
-        margin-bottom: 10px;
-        letter-spacing: -0.3px;
-      }
-
-      p {
-        font-size: 13.5px;
-        color: var(--text-2);
-        line-height: 1.65;
-        margin-bottom: 28px;
-      }
-
-      /* buttons */
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        padding: 11px 24px;
-        border-radius: var(--r);
-        font-family: var(--fb);
-        font-size: 14px;
-        font-weight: 500;
-        cursor: pointer;
-        border: none;
-        transition: all 0.2s;
-        text-decoration: none;
-        line-height: 1;
-      }
-      .btn-primary {
-        background: var(--accent);
-        color: #fff;
-      }
-      .btn-primary:hover {
-        background: #6d28d9;
-        box-shadow: 0 0 20px var(--accent-glow);
-      }
-      .btn-ghost {
-        background: transparent;
-        color: var(--text-2);
-        border: 1px solid var(--border);
-      }
-      .btn-ghost:hover {
-        background: #27272a;
-        color: var(--text);
-      }
-      .btn-full {
-        width: 100%;
-      }
-
-      .btn-group {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .hidden {
-        display: none;
-      }
-    </style>
+    <script src="/js/theme-boot.js"></script>
+    <link rel="stylesheet" href="/css/app.css" />
   </head>
-  <body>
-    <div class="card">
-      <span class="logo">Sagar<span class="acc">Auth</span></span>
+  <body class="center-page">
+    <button class="theme-toggle theme-float" type="button" data-theme-toggle aria-label="Toggle theme">
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
 
-      <!-- Loading -->
+    <div class="quiet-card">
+      <a class="wordmark" href="/">SagarAuth</a>
       <div id="loadingState">
-        <div class="icon-wrap loading">
-          <div class="spinner"></div>
-        </div>
-        <h1>Verifying your email…</h1>
-        <p>Please wait while we verify your email address.</p>
+        <div class="success-icon"><div class="spinner vis" style="display: inline-block"></div></div>
+        <h1>Verifying</h1>
+        <p>Checking the link from your email.</p>
       </div>
-
-      <!-- Success -->
       <div id="successState" class="hidden">
-        <div class="icon-wrap success">✓</div>
+        <div class="success-icon">✓</div>
         <h1>Email verified</h1>
-        <p>
-          Your email address has been successfully verified. You're all set.
-        </p>
+        <p>You can sign in from the application that sent you here.</p>
       </div>
-
-      <!-- Error -->
       <div id="errorState" class="hidden">
-        <div class="icon-wrap error">
-          <svg
-            width="26"
-            height="26"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-        </div>
+        <div class="icon-wrap error">!</div>
         <h1>Link invalid or expired</h1>
-        <p id="errorMessage">
-          This verification link is no longer valid. It may have expired or
-          already been used.
-        </p>
-        <div class="btn-group">
-          <a href="/auth/resend-verification" class="btn btn-primary btn-full"
-            >Resend verification email</a
-          >
-          <a href="/auth/login" class="btn btn-ghost btn-full"
-            >Back to sign in</a
-          >
-        </div>
+        <p id="errorMessage">This verification link is no longer valid.</p>
+        <a href="/auth/login" class="btn btn-ghost btn-full">Back to sign in</a>
       </div>
     </div>
-
     <script>
       const urlParams = new URLSearchParams(window.location.search);
       const token = urlParams.get("token");
       const email = urlParams.get("email");
-
       function showState(state) {
-        document.getElementById("loadingState").classList.add("hidden");
-        document.getElementById("successState").classList.add("hidden");
-        document.getElementById("errorState").classList.add("hidden");
+        ["loading", "success", "error"].forEach((s) =>
+          document.getElementById(s + "State").classList.add("hidden"),
+        );
         document.getElementById(state + "State").classList.remove("hidden");
       }
-
       async function verifyEmail() {
         if (!token || !email) {
           showState("error");
           document.getElementById("errorMessage").textContent =
-            "No verification token or email found. Please check your email for the verification link.";
+            "No verification token or email found.";
           return;
         }
-
         try {
           const res = await fetch("/auth/verify-email", {
             method: "POST",
@@ -285,23 +61,20 @@
             body: JSON.stringify({ token, email }),
           });
           const data = await res.json().catch(() => ({}));
-
-          if (res.ok && data.success) {
-            showState("success");
-          } else {
+          if (res.ok && data.success) showState("success");
+          else {
             showState("error");
             document.getElementById("errorMessage").textContent =
-              data.message ||
-              "This verification link is no longer valid. It may have expired or already been used.";
+              data.error?.message || data.message || "This verification link is no longer valid.";
           }
-        } catch (e) {
+        } catch {
           showState("error");
           document.getElementById("errorMessage").textContent =
-            "An error occurred while verifying your email. Please try again later.";
+            "Could not verify your email. Try again later.";
         }
       }
-
       verifyEmail();
     </script>
+    <script src="/js/theme.js"></script>
   </body>
 </html>
